@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simon Grid</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Simon Grid</h1>
+    <div id="stats" aria-live="polite">
+      <p id="round">Round -</p>
+      <p id="lives">Lives -</p>
+    </div>
+    <div id="grid" class="locked" aria-label="Game grid"></div>
+    <div id="size-picker" role="group" aria-label="Board size">
+      <button type="button" class="size-btn" data-columns="3" aria-pressed="false">Easy 3x3</button>
+      <button type="button" class="size-btn" data-columns="4" aria-pressed="true">Medium 4x4</button>
+      <button type="button" class="size-btn" data-columns="5" aria-pressed="false">Hard 5x5</button>
+    </div>
+    <div id="controls">
+    <button id="start-btn" type="button">Start</button>
+    <section id="game-over" hidden aria-live="polite">
+      <h2>Game over</h2>
+      <p id="final-score"></p>
+      <button id="play-again-btn" type="button">Play again</button>
+    </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

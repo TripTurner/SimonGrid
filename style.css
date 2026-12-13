@@ -1,0 +1,168 @@
+:root {
+  --bg: #1b2430;
+  --square: #2c3a4d;
+  --square-hover: #354660;
+  --lit: #ffd166;
+  --text: #eef2f7;
+  --accent: #4cc9a6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), 1fr);
+  gap: 10px;
+  width: min(90vw, 420px);
+}
+
+.square {
+  aspect-ratio: 1;
+  background: var(--square);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.1s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* :where() keeps these low-specificity so lit/correct/incorrect still win. */
+:where(#grid:not(.locked)) .square:hover { background: var(--square-hover); }
+
+:where(#grid.locked) .square { cursor: default; }
+
+.square.lit {
+  background: var(--lit);
+  box-shadow: 0 0 18px var(--lit);
+}
+
+.square.correct {
+  background: #4cc9a6;
+}
+
+.square.incorrect {
+  background: #ef476f;
+}
+
+[hidden] { display: none !important; }
+
+/* Reserve space so the grid doesn't jump when the game over panel appears. */
+#controls {
+  min-height: 9.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#stats {
+  display: flex;
+  gap: 2rem;
+}
+
+#round,
+#lives {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+#game-over {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#game-over h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+#game-over p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+#start-btn,
+#play-again-btn {
+  padding: 0.7rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #10261f;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#start-btn:disabled,
+#play-again-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .square { transition: none; }
+}
+
+#size-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+#size-picker.away {
+  visibility: hidden;
+}
+
+.size-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--square);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.size-btn:hover {
+  background: var(--square-hover);
+}
+
+.size-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--square-hover);
+}
